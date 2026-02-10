@@ -1,3 +1,4 @@
+import { Button, Table, TableBody, TableCell, TableContainer, TableHead, TableRow } from "@mui/material";
 import type { Todo } from "../constants/type";
 
 type ToDoTableProp = {
@@ -8,28 +9,30 @@ type ToDoTableProp = {
 function ToDoTable({ todos, handleDelete }: ToDoTableProp) {
     return (
         <>
-            <table>
-                <thead>
-                    <tr>
-                        <th>Description</th>
-                        <th>Priority</th>
-                        <th>Due Date</th>
-                        <th>Action</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    {todos.map((todo, index) => (
-                        <tr key={index}>
-                            <td>{todo.description}</td>
-                            <td>{todo.priority}</td>
-                            <td>{todo.dueDate}</td>
-                            <td>
-                                <button onClick={() => handleDelete(index)}>Delete</button>
-                            </td>
-                        </tr>
-                    ))}
-                </tbody>
-            </table>
+            <TableContainer>
+                <Table>
+                    <TableHead>
+                        <TableRow>
+                            <TableCell>Description</TableCell>
+                            <TableCell>Priority</TableCell>
+                            <TableCell>Due Date</TableCell>
+                            <TableCell>Action</TableCell>
+                        </TableRow>
+                    </TableHead>
+                    <TableBody>
+                        {todos.map((todo, index) => (
+                            <TableRow key={index}>
+                                <TableCell >{todo.description}</TableCell >
+                                <TableCell >{todo.priority}</TableCell >
+                                <TableCell >{todo.dueDate}</TableCell >
+                                <TableCell >
+                                    <Button onClick={() => handleDelete(index)}>Delete</Button>
+                                </TableCell >
+                            </TableRow>
+                        ))}
+                    </TableBody>
+                </Table>
+            </TableContainer>
         </>
     )
 }
