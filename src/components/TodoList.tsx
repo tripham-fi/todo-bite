@@ -3,14 +3,14 @@ import { useState } from "react";
 type Todo = {
     description: string;
     priority: priority;
-    date: string
+    dueDate: string
 }
 
 type priority = 'low' | 'medium' | 'high';
 
 function TodoList() {
     const [errorMsg, setErrorMsg] = useState("");
-    const [todo, setTodo] = useState<Todo>({ description: "", priority: "low", date: "" })
+    const [todo, setTodo] = useState<Todo>({ description: "", priority: "low", dueDate: "" })
     const [todos, setTodos] = useState<Todo[]>([])
 
     const addTodo = () => {
@@ -20,7 +20,7 @@ function TodoList() {
         }
         setTodos([todo, ...todos]);
 
-        setTodo({ description: "", priority: "low", date: "" });
+        setTodo({ description: "", priority: "low", dueDate: "" });
         setErrorMsg("")
     }
 
@@ -39,8 +39,8 @@ function TodoList() {
             <input
                 placeholder="Due date"
                 type="date"
-                onChange={event => setTodo({ ...todo, date: event.target.value })}
-                value={todo.date}
+                onChange={event => setTodo({ ...todo, dueDate: event.target.value })}
+                value={todo.dueDate}
             />
             <select
                 title="Priority"
@@ -70,7 +70,7 @@ function TodoList() {
                         <tr key={index}>
                             <td>{todo.description}</td>
                             <td>{todo.priority}</td>
-                            <td>{todo.date}</td>
+                            <td>{todo.dueDate}</td>
                             <td>
                                 <button onClick={() => handleDelete(index)}>Delete</button>
                             </td>
