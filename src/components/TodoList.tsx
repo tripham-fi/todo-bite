@@ -1,12 +1,7 @@
 import { useState } from "react";
+import type { priority, Todo } from "../constants/type";
+import ToDoTable from "./TodoTable";
 
-type Todo = {
-    description: string;
-    priority: priority;
-    dueDate: string
-}
-
-type priority = 'low' | 'medium' | 'high';
 
 function TodoList() {
     const [errorMsg, setErrorMsg] = useState("");
@@ -56,28 +51,7 @@ function TodoList() {
 
             {errorMsg && (<p>{errorMsg}</p>)}
 
-            <table>
-                <thead>
-                    <tr>
-                        <th>Description</th>
-                        <th>Priority</th>
-                        <th>Due Date</th>
-                        <th>Action</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    {todos.map((todo, index) => (
-                        <tr key={index}>
-                            <td>{todo.description}</td>
-                            <td>{todo.priority}</td>
-                            <td>{todo.dueDate}</td>
-                            <td>
-                                <button onClick={() => handleDelete(index)}>Delete</button>
-                            </td>
-                        </tr>
-                    ))}
-                </tbody>
-            </table>
+            <ToDoTable todos={todos} handleDelete={handleDelete}/>
         </>
     )
 }
