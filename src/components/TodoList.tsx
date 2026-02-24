@@ -3,11 +3,12 @@ import type { priority, Todo } from "../constants/type";
 import ToDoTable from "./TodoTable";
 import { Button, MenuItem, TextField } from "@mui/material";
 import Stack from '@mui/material/Stack';
+import { v4 as uuidv4 } from 'uuid';
 
 
 function TodoList() {
     const [errorMsg, setErrorMsg] = useState("");
-    const [todo, setTodo] = useState<Todo>({ description: "", priority: "low", dueDate: "" })
+    const [todo, setTodo] = useState<Todo>({ id: "", description: "", priority: "low", dueDate: "" })
     const [todos, setTodos] = useState<Todo[]>([])
 
     const addTodo = () => {
@@ -15,20 +16,20 @@ function TodoList() {
             setErrorMsg("Description must not be empty")
             return;
         }
-        setTodos([todo, ...todos]);
+        setTodos([{...todo, id: uuidv4()}, ...todos]);
 
-        setTodo({ description: "", priority: "low", dueDate: "" });
+        setTodo({ id: "", description: "", priority: "low", dueDate: "" });
         setErrorMsg("")
     }
 
-    const handleDelete = (indexToDelete: number) => {
-        setTodos(todos.filter((_, index) => index != indexToDelete))
+    const handleDelete = (id: string) => {
+        setTodos(todos.filter(todo => todo.id != id))
     }
 
     return (
         <>
 
-            <Stack direction={"row"} spacing={2} alignItems={"center"} justifyContent={"center"}>
+            <Stack sx={{mt: 3}} direction={"row"} spacing={2} alignItems={"center"} justifyContent={"center"}>
                 <TextField
                     label="Description"
                     onChange={event => setTodo({ ...todo, description: event.target.value })}

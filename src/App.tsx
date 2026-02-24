@@ -8,7 +8,7 @@ function App() {
 
   return (
     <Container maxWidth="xl">
-      <AppBar mt={2} mb={3} position='static'>
+      <AppBar position='static'>
         <Toolbar>
           <Typography variant='h6'>
             My Todos

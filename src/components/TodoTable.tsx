@@ -1,38 +1,36 @@
 import { Button, Table, TableBody, TableCell, TableContainer, TableHead, TableRow } from "@mui/material";
 import type { Todo } from "../constants/type";
+import { DataGrid, GridActionsCell, GridActionsCellItem, type GridColDef, type GridRenderCellParams } from '@mui/x-data-grid';
+import DeleteIcon from '@mui/icons-material/Delete';
 
 type ToDoTableProp = {
     todos: Todo[];
-    handleDelete: (row: number) => void;
+    handleDelete: (id: string) => void;
 }
 
 function ToDoTable({ todos, handleDelete }: ToDoTableProp) {
+    const columns: GridColDef[] = [
+        { field: 'description', headerName: "Description", width: 300  },
+        { field: 'priority', headerName: "Priority" },
+        { field: 'date', headerName: "Due date", width: 150  },
+        {
+            field: 'action', type: 'actions', headerName: "Actions",
+            renderCell: (p: GridRenderCellParams) => [
+                <GridActionsCell {...p}>
+                    <GridActionsCellItem
+                        icon={<DeleteIcon />}
+                        onClick={() => handleDelete(p.id as string)}
+                        label="Delete" />
+                </GridActionsCell>
+            ]
+        }
+    ]
+
     return (
         <>
-            <TableContainer>
-                <Table>
-                    <TableHead>
-                        <TableRow>
-                            <TableCell>Description</TableCell>
-                            <TableCell>Priority</TableCell>
-                            <TableCell>Due Date</TableCell>
-                            <TableCell>Action</TableCell>
-                        </TableRow>
-                    </TableHead>
-                    <TableBody>
-                        {todos.map((todo, index) => (
-                            <TableRow key={index}>
-                                <TableCell >{todo.description}</TableCell >
-                                <TableCell >{todo.priority}</TableCell >
-                                <TableCell >{todo.dueDate}</TableCell >
-                                <TableCell >
-                                    <Button onClick={() => handleDelete(index)}>Delete</Button>
-                                </TableCell >
-                            </TableRow>
-                        ))}
-                    </TableBody>
-                </Table>
-            </TableContainer>
+            <div style={{ height: 500, width: '60%', margin: 'auto' }}>
+                <DataGrid rows={todos} columns={columns} autoPageSize={true} />
+            </div>
         </>
     )
 }
